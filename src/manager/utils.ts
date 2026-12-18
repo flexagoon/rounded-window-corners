@@ -163,6 +163,10 @@ export function updateShadowActorStyle(
     shadow: BoxShadow,
     padding: RoundedCornerSettings['padding'],
 ) {
+    // The shadow's white body is inset past the window clip: clip_shadow.frag
+    // only partly removes its antialiased edge, which would otherwise show as
+    // a light ring around the window.
+    const inset = 2;
     const {left, right, top, bottom} = padding;
 
     // Increase border_radius when smoothing is on.
@@ -188,10 +192,10 @@ export function updateShadowActorStyle(
         : `background: white;
                border-radius: ${adjustedBorderRadius}px;
                ${boxShadowCss(shadow)};
-               margin: ${top}px
-                       ${right}px
-                       ${bottom}px
-                       ${left}px;`;
+               margin: ${top + inset}px
+                       ${right + inset}px
+                       ${bottom + inset}px
+                       ${left + inset}px;`;
 
     // Only update style and queue a redraw when the style actually changed.
     if (child.style !== newChildStyle) {
